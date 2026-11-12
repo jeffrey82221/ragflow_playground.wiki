@@ -31,7 +31,9 @@
 | 類別 | 外部服務／API | 對效能的貢獻 | `.env` | `service_conf` | UI |
 |---|---|---|---|---|---|
 | Chat LLM | DeepSeek、Qwen、vLLM、Ollama 等，共 91 家（[[llm_factories.json](https://github.com/infiniflow/ragflow/blob/v1.0.0/conf/llm_factories.json)](https://github.com/infiniflow/ragflow/blob/v1.0.0/conf/llm_factories.json)） | 回答品質、Agent 推理、知識圖譜與 Wiki 抽取 | ✗（程式有定義 `OPENAI_API_KEY`，但沒有地方使用） | △ `user_default_llm.chat_model`，作為新 tenant 的預設 | ✅ 設定 > 模型供應商（主要入口） |
-| Embedding | 外部：OpenAI、Jina、Voyage、Cohere、SiliconFlow 等；或自架 TEI | 檢索召回率 | △ 只能設自架 TEI：`TEI_MODEL`、`TEI_HOST`，再加 profile `tei-cpu`／`tei-gpu` | ✓ 預設 `embedding_model` 指向 TEI | ✓ |
+| Embedding | • nomic-embed-text：輕量、英文 RAG 效果極佳（768 維度）。
+• bge-m3 / bge-large-zh：支援多語言（中文表現優異）。
+• qwen3-embedding：支援更大上下文長度。；或自架 TEI | 檢索召回率 | △ 只能設自架 TEI：`TEI_MODEL`、`TEI_HOST`，再加 profile `tei-cpu`／`tei-gpu` | ✅ 預設 `embedding_model` 指向 TEI | ✅ |
 | Rerank | Jina、Cohere、Voyage、NVIDIA、Qwen、SiliconFlow 等 | 排序精準度 | ✗（只有 `RERANK_TOKEN_LIMIT_MODE` 這種行為參數） | △ `rerank_model` | ✓ |
 | VLM（Image2Text） | Gemini、OpenAI、Moonshot、VolcEngine 等 | 圖片、圖表、掃描 PDF 的理解 | ✗ | △ `image2text_model` | ✓ |
 | ASR／TTS | OpenAI、Qwen、Fish Audio、Tencent Cloud、Xinference 等 | 語音輸入與輸出 | ✗ | △ `asr_model` | ✓ |
